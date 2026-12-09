@@ -131,3 +131,20 @@ Fluxo implementado: cliente → Uvicorn → FastAPI → função `health` → `H
 Referências: [primeiros passos](https://fastapi.tiangolo.com/tutorial/first-steps/) e [testes](https://fastapi.tiangolo.com/tutorial/testing/).
 
 A descoberta do código é explícita: Uvicorn recebe `--app-dir backend`; pytest recebe `pythonpath = ["backend"]` no pyproject.toml. Assim os comandos funcionam mesmo quando o ambiente não carrega o caminho da instalação editável. O teste usa `asyncio.run` para executar o cliente assíncrono, sem adicionar plugin de testes assíncronos.
+
+## Entrada de mensagens — implementação de 09/12/2026
+
+O fluxo agora é cliente → JSON → validação Pydantic → função de recebimento → confirmação JSON. `payload: MessageRequest` informa ao FastAPI que o corpo deve obedecer ao modelo. Dados inválidos não chegam à função da rota.
+
+- **POST:** envia dados no corpo da requisição. Não implica necessariamente salvar um registro; o comportamento depende da operação.
+- **Field:** define tipo estrito e comprimentos mínimo/máximo. Esses limites também aparecem na documentação OpenAPI.
+- **field_validator:** acrescenta a regra de texto não composto apenas por espaços. `ValueError` vira erro de validação; a regra não fica espalhada pela função HTTP.
+- **ConfigDict(extra="forbid"):** rejeita propriedades desconhecidas em vez de ignorá-las silenciosamente.
+- **200 e 422:** o primeiro confirma recebimento válido; o segundo indica que o pedido não atende ao contrato. JSON quebrado também retorna 422 nesta API.
+- **Contrato de saída:** confirma recebimento e declara `ai_enabled: false`. Não existe processamento por IA, persistência ou promessa de execução em segundo plano.
+- **Caracteres, bytes e tokens:** o limite de 4.000 usa comprimento de string Python (pontos de código Unicode). Ele não é um limite de tokens do modelo nem do tamanho total do HTTP.
+- **Testes:** casos válidos e extremos, incluindo limites exatos, Unicode, texto vazio, campos extras, tipos incorretos e JSON malformado, exercitam a API HTTP em memória.
+
+O servidor iniciado sem `--reload` precisa ser reiniciado para carregar alterações no código. Reiniciar esse processo não instala dependências nem altera arquivos.
+
+Referências: [corpo de requisição](https://fastapi.tiangolo.com/tutorial/body/) e [validadores Pydantic](https://docs.pydantic.dev/latest/concepts/validators/).

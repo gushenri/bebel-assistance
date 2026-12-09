@@ -25,7 +25,8 @@ Plano inicial ajustável durante a construção. As fases originais são preserv
 
 - Fase 0: base documental organizada; formato ajustado para implementação com explicações.
 - Fase 1: ambiente virtual e configuração Python preparados; Git inicializado localmente.
-- Fase 2 em andamento: API local com rota de saúde e teste; próximo incremento é entrada de mensagem com validação e erros, ainda sem LLM.
+- Fase 2: base HTTP entregue com saúde, entrada de mensagem, validação e testes de sucesso e erro, sem LLM.
+- Próximo marco: fase 3, escolher modelo e orçamento e preparar a integração segura com IA.
 
 ## Ajustes recomendados ao plano original
 

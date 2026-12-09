@@ -2,7 +2,7 @@
 
 Projeto de assistente pessoal construído incrementalmente como formação prática em engenharia de software e inteligência artificial.
 
-**Estado em 09/12/2026:** primeira API local implementada, com rota de saúde e teste automatizado. Ainda não há banco de dados nem integração com IA ou outros serviços.
+**Estado em 09/12/2026:** API local com rota de saúde, entrada de mensagens e testes automatizados. Ainda não há banco de dados nem integração com IA ou outros serviços.
 
 ## Ambiente local
 
@@ -46,6 +46,34 @@ A partir da raiz, com as dependências instaladas:
 
 O processo fica no terminal; encerre com `Ctrl+C`. Vincular a `127.0.0.1` limita o acesso à própria máquina. `/health` verifica apenas que a API responde, sem consultar banco ou provedor de IA. A raiz `/` não possui rota e retorna 404. A interface `/docs` usa recursos de CDN e pode precisar de internet no navegador; `/health` não depende dela.
 
+## Enviar uma mensagem
+
+Se o servidor já estava aberto antes desta alteração, encerre com `Ctrl+C` e execute novamente o comando acima. O comando atual não recarrega alterações automaticamente.
+
+Em `/docs`, abra **POST /messages**, clique em **Try it out**, informe o JSON e clique em **Execute**. Também é possível usar outro terminal:
+
+```sh
+curl -i http://127.0.0.1:8000/messages \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"Bebel, organize minhas tarefas"}'
+```
+
+Resposta HTTP 200:
+
+```json
+{
+  "status": "received",
+  "detail": "Mensagem recebida. A IA ainda não está conectada.",
+  "ai_enabled": false
+}
+```
+
+O campo `message` é obrigatório e deve ser texto de 1 a 4.000 caracteres, incluindo espaços e quebras de linha na contagem. Não pode conter apenas espaços, tabulações ou quebras de linha. O limite conta pontos de código Unicode, não bytes ou tokens. O texto não é alterado; campos extras são rejeitados.
+
+Corpo fora do contrato ou JSON malformado retorna HTTP **422**, com uma lista de problemas no campo `detail`. Por exemplo, `{"message":"   "}` é inválido. Esse é o formato padrão de validação do FastAPI; algumas mensagens técnicas de erro aparecem em inglês.
+
+Esta operação apenas confirma o recebimento durante a requisição: não salva histórico, não agenda trabalho e não chama IA ou ferramentas. O status 200 não significa que uma tarefa solicitada foi executada. Abrir `/messages` pela barra do navegador envia GET, não POST; use `/docs` ou o comando acima.
+
 ## Verificar
 
 ```sh
@@ -53,7 +81,7 @@ O processo fica no terminal; encerre com `Ctrl+C`. Vincular a `127.0.0.1` limita
 .venv/bin/python -m pip check
 ```
 
-O teste em `backend/tests/test_health.py` passa pela aplicação HTTP em memória, sem abrir porta nem acessar serviços externos.
+Os testes em `backend/tests/` passam pela aplicação HTTP em memória, sem abrir porta nem acessar serviços externos. Cobrem saúde, recebimento explícito sem IA, limites, tipos inválidos, espaços, campos extras e JSON malformado.
 
 ## Começar ou retomar
 

@@ -106,7 +106,18 @@ Referências técnicas: [function calling](https://developers.openai.com/api/doc
 - Pacote `app` em `backend/app`, instalado em modo editável com setuptools; testes em `backend/tests`.
 - FastAPI compõe a aplicação em `main.py`. Uvicorn executa o servidor ASGI em loopback.
 - `GET /health` responde HTTP 200 e `{"status":"ok"}`. Contrato de saída definido por modelo Pydantic com valor literal; não é verificação de prontidão de dependências externas.
-- Não há corpo de entrada nessa rota. Validação de mensagens e erros de entrada serão tratados no próximo incremento.
-- Sem routers ou camadas extras para uma única rota. Extraí-los quando houver responsabilidades adicionais.
+- Não há corpo de entrada na rota de saúde. A entrada de mensagens foi adicionada no incremento descrito abaixo.
+- Rotas e modelos pequenos permanecem em main.py. Extrair módulos quando houver responsabilidades adicionais que justifiquem a separação.
 - pytest e HTTPX/ASGITransport verificam o contrato HTTP sem rede. Lock de desenvolvimento registra versões transitivas; não inclui o pacote local editável.
 - Este incremento não chama IA, usa credenciais, acessa banco ou faz requisições externas ao atender `/health`.
+
+## Decisão adotada — recebimento de mensagens (09/12/2026)
+
+- `POST /messages` recebe `MessageRequest` com `message` obrigatório, string estrita de 1 a 4.000 caracteres; não converte números ou booleanos em texto.
+- Limite aplicado ao texto original. Validador rejeita conteúdo composto apenas por whitespace reconhecido por `str.strip`, sem modificar o texto aceito. Não há normalização silenciosa.
+- Campos desconhecidos são proibidos. O cliente não pode ativar IA enviando uma propriedade adicional.
+- HTTP 200 retorna `MessageResponse`: status `received`, detalhe explícito de IA desconectada e `ai_enabled: false`. Não usamos 201 (nada persistido) nem 202 (nenhum processamento agendado).
+- Entrada inválida segue o contrato padrão FastAPI de HTTP 422 com `detail`; sem criar um sistema de erros customizado neste incremento.
+- Mensagens não são persistidas, devolvidas na confirmação nem enviadas externamente. Erros padrão de validação podem conter o valor inválido na resposta ao próprio cliente; não registrar corpos indiscriminadamente.
+- O limite do campo é uma regra do contrato, não um limite total do corpo HTTP ou defesa completa contra abuso. Controles de rede, autenticação e limites globais serão definidos antes de exposição remota.
+- Sem dependências novas. Agente, persistência e provedor continuam adiados.

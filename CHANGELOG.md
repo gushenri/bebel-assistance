@@ -30,3 +30,11 @@
 - Configurada descoberta explícita de `backend` nos comandos de execução e no pytest.
 - Teste HTTP em memória passou sem avisos; verificação com servidor real confirmou saúde e OpenAPI. Servidor temporário encerrado.
 - Atualizados instruções de uso, arquitetura, progresso e explicações. Nenhuma chamada de IA ou integração externa implementada.
+
+### Entrada de mensagens
+
+- Criada rota POST /messages com entrada obrigatória e tipada, limite de 4.000 caracteres, rejeição de whitespace puro e campos extras.
+- Adicionada confirmação explícita de recebimento sem IA; nenhuma persistência ou ação externa.
+- Preservado formato padrão HTTP 422 para erros de validação.
+- Suíte completa: 18 testes passaram, incluindo saúde e os casos de sucesso, limite e falha da entrada de mensagens.
+- Atualizados README, arquitetura, roadmap, progresso e explicações; nenhuma dependência nova.
