@@ -2,7 +2,7 @@
 
 ## Estado
 
-Proposta inicial de 09/12/2026 para orientar a implementação incremental. Ambiente local preparado; componentes da aplicação ainda não implementados. A stack de aplicação continua ajustável.
+Proposta inicial de 09/12/2026 para orientar a implementação incremental. Ambiente local e primeira rota HTTP implementados; agente e integrações ainda não implementados. A stack de aplicação continua ajustável.
 
 ## Estratégia: monólito modular local
 
@@ -100,3 +100,13 @@ Referências técnicas: [function calling](https://developers.openai.com/api/doc
 - `pyproject.toml` na raiz para metadados e futuras dependências. Sem backend de empacotamento enquanto não há pacote para instalar.
 - Git local na branch `main`; regras de exclusão para configuração privada, ambiente, caches e dados. Remoto será configurado quando solicitado.
 - Nenhuma dependência externa da aplicação foi instalada. Versões transitivas serão registradas ao introduzir a primeira dependência.
+
+## Decisão adotada — primeira API (09/12/2026)
+
+- Pacote `app` em `backend/app`, instalado em modo editável com setuptools; testes em `backend/tests`.
+- FastAPI compõe a aplicação em `main.py`. Uvicorn executa o servidor ASGI em loopback.
+- `GET /health` responde HTTP 200 e `{"status":"ok"}`. Contrato de saída definido por modelo Pydantic com valor literal; não é verificação de prontidão de dependências externas.
+- Não há corpo de entrada nessa rota. Validação de mensagens e erros de entrada serão tratados no próximo incremento.
+- Sem routers ou camadas extras para uma única rota. Extraí-los quando houver responsabilidades adicionais.
+- pytest e HTTPX/ASGITransport verificam o contrato HTTP sem rede. Lock de desenvolvimento registra versões transitivas; não inclui o pacote local editável.
+- Este incremento não chama IA, usa credenciais, acessa banco ou faz requisições externas ao atender `/health`.

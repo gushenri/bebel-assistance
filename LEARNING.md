@@ -113,3 +113,21 @@ Verificações: Python correto e isolado, pacotes globais excluídos, TOML váli
 Referências: [venv](https://docs.python.org/3.13/library/venv.html), [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) e [git init](https://git-scm.com/docs/git-init).
 
 Próxima etapa: API local com um endpoint de saúde, explicando requisição, resposta e validação antes de integrar IA.
+
+## Primeira API — implementação de 09/12/2026
+
+- **HTTP:** protocolo de requisição e resposta. O cliente envia método e caminho (`GET /health`); o servidor retorna status, cabeçalhos e corpo.
+- **FastAPI:** registra a rota com `@app.get` e converte o retorno em JSON. `app` é o objeto que representa a aplicação.
+- **Uvicorn:** recebe conexões e entrega requisições à aplicação pelo protocolo ASGI. Em `app.main:app`, a parte antes dos dois-pontos identifica o módulo e a parte depois identifica o objeto Python.
+- **HealthResponse:** modelo Pydantic que define a saída pública. `Literal["ok"]` restringe o campo a esse valor, incluindo no contrato OpenAPI. Isso valida a forma, não diagnostica serviços externos.
+- **async def:** nesta função curta, o retorno é imediato e não há operação bloqueante. Uma futura chamada de rede deve usar cliente assíncrono ou execução apropriada para não bloquear o servidor.
+- **HTTPX com ASGITransport:** exercita o fluxo HTTP dentro do processo. O teste verifica o contrato público: status, tipo de conteúdo e corpo.
+- **Instalação editável:** liga o pacote ao código local. `pyproject.toml` informa ao setuptools que os pacotes estão em `backend`; testes não são distribuídos como pacote.
+- **Dependências:** FastAPI, Pydantic e Uvicorn executam a API; pytest e HTTPX são usados para testes. Não instalamos os extras completos do FastAPI/Uvicorn porque esta rota não os exige.
+- **Lock:** guarda versões diretas e transitivas para repetir o ambiente validado. Não é scanner de vulnerabilidades nem garantia de compatibilidade em qualquer sistema.
+
+Fluxo implementado: cliente → Uvicorn → FastAPI → função `health` → `HealthResponse` → JSON e HTTP 200.
+
+Referências: [primeiros passos](https://fastapi.tiangolo.com/tutorial/first-steps/) e [testes](https://fastapi.tiangolo.com/tutorial/testing/).
+
+A descoberta do código é explícita: Uvicorn recebe `--app-dir backend`; pytest recebe `pythonpath = ["backend"]` no pyproject.toml. Assim os comandos funcionam mesmo quando o ambiente não carrega o caminho da instalação editável. O teste usa `asyncio.run` para executar o cliente assíncrono, sem adicionar plugin de testes assíncronos.

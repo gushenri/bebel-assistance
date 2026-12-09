@@ -1,9 +1,30 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "bebel-assistance"
 version = "0.1.0"
 description = "Assistente pessoal de IA construída incrementalmente."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "fastapi==0.166.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.56.0",
+]
 
-# Metadados iniciais. Dependências e empacotamento entram quando houver aplicação.
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app", "app.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-q"

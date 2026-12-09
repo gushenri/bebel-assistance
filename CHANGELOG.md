@@ -22,3 +22,11 @@
 - Inicializado repositório Git local na branch `main`, sem remoto.
 - Documentados uso, recriação do ambiente, decisões e próximo marco.
 - Validados ambiente, configuração e exclusões; nenhuma dependência externa de aplicação instalada.
+
+### Primeira API local
+
+- Implementada rota `GET /health` em FastAPI, com resposta tipada e documentação OpenAPI.
+- Adicionados Uvicorn, Pydantic, pytest e HTTPX; dependências e versões registradas no pyproject e no lock de desenvolvimento.
+- Configurada descoberta explícita de `backend` nos comandos de execução e no pytest.
+- Teste HTTP em memória passou sem avisos; verificação com servidor real confirmou saúde e OpenAPI. Servidor temporário encerrado.
+- Atualizados instruções de uso, arquitetura, progresso e explicações. Nenhuma chamada de IA ou integração externa implementada.
