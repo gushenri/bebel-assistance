@@ -46,3 +46,11 @@
 - Implementados limite de saída, prazo máximo, ausência de retries, resposta com uso e tratamento sanitizado de erros.
 - Adicionados .env.example, testes com SDK real e transporte simulado, isolamento de credenciais e documentação de custos.
 - 40 testes passaram; nenhuma chamada paga, compra ou configuração de credencial real realizada. Modelo, orçamento e teste real ainda pendentes.
+
+### Experimento com Ollama e Qwen3 4B
+
+- Instalado Ollama 0.40.14 pelo Homebrew e baixado Qwen3 4B Q4_K_M, sem uso de API paga.
+- Homebrew trouxe Python 3.15.2 global; preservada a .venv Python 3.13.9 da aplicação, com 40 testes passando.
+- Criado experimento reproduzível e relatórios de resposta, tempo, tokens e memória. Duas respostas completas e uma truncada; limitações registradas.
+- Servidor restrito a loopback e nuvem desativada; nenhum serviço automático configurado. Modelo descarregado da memória ao final, servidor ocioso disponível.
+- Nenhuma integração local adicionada à rota /messages; OpenAI continua desativada por padrão.

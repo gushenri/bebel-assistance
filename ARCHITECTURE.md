@@ -133,3 +133,11 @@ Referências técnicas: [function calling](https://developers.openai.com/api/doc
 - Logging de metadados da resposta inclui duração e tokens sem conteúdo. Não há orçamento acumulado implementado. Tokens não equivalem a custo sem conhecer a tarifa do modelo, modalidade e condições da conta.
 - SDK usa HTTPX2 nesta versão. Testes existentes usam HTTPX e os do provedor usam HTTPX2/MockTransport; ambos estão declarados. Nenhuma migração sem necessidade dos testes anteriores.
 - Testes têm ambiente isolado e bloqueiam criação de cliente sem simulação. Nenhuma chamada real foi feita; chave, modelo e orçamento seguem pendentes.
+
+## Experimento local — Ollama (09/12/2026)
+
+O usuário escolheu experimentar Qwen3 4B no MacBook Air M4 com 16 GiB de memória física. Ollama 0.40.14 instalado por Homebrew; servidor de teste vinculado a 127.0.0.1:11434, recursos de nuvem desativados, contexto 4096 e uma requisição paralela. Nenhum serviço de login configurado.
+
+O teste independente em scripts/test_local_model.py usa urllib da biblioteca padrão e ignora proxies para a conexão de loopback. Avalia respostas e registra duração, carregamento, tokens e memória reportada pelo Ollama. Esses valores não representam consumo total do sistema nem benchmark universal.
+
+Este experimento não troca o provedor da API da Bebel. A integração local à rota /messages é um incremento posterior; OpenAI permanece desativada por padrão e nenhuma credencial é necessária para o modelo local.

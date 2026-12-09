@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:4b",
+  "server_version": "0.40.14",
+  "settings": {
+    "think": false,
+    "num_ctx": 4096,
+    "num_predict": 192,
+    "temperature": 0.2,
+    "seed": 42
+  },
+  "cases": [
+    {
+      "name": "explicacao_em_portugues",
+      "prompt": "Explique em português, em duas frases, o que é uma API para alguém que conhece Python.",
+      "answer": "Okay, the user wants me to explain what an API is in Portuguese, in two sentences, for someone who knows Python. Let me think.\n\nFirst, I need to recall what an API is. In Python terms, APIs are interfaces that allow different software components to communicate. For a Python user, they might have used libraries or modules that interact with APIs, like requests or JSON.\n\nSo, the explanation should be concise. Start by saying an API is a set of rules... Then mention how in Python, you use libraries to interact with them. Maybe mention HTTP methods or endpoints.\n\nWait, the user said two sentences. Let me check.\n\nFirst sentence: Uma API é um conjunto de regras e interfaces que permitem que diferentes serviços ou aplicações se comuniquem, definindo como os dados são solicitados e respondidos.\n\nSecond sentence: Em Python, você utiliza bibliotecas como requests ou http.client para interagir com APIs",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 7.36,
+      "load_seconds": 1.041,
+      "input_tokens": 83,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 32.84
+    },
+    {
+      "name": "filtro_de_tarefas",
+      "prompt": "Considere apenas estes dados fictícios: [{\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"},{\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"},{\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}]. Retorne apenas um objeto JSON com a chave ids contendo os IDs das tarefas acadêmicas pendentes.",
+      "answer": "Okay, let's see. I need to process this data and return a JSON object with the key \"ids\" that contains the IDs of pending academic tasks.\n\nFirst, the user provided a list of three fake data points. Each has an id, category, and status. The task is to find the academic tasks that are pending.\n\nLet me go through each item:\n\n1. id:1, categoria:acadêmica, status:pendente. So this is academic and pending. Should be included.\n2. id:2, categoria:pessoal, status:pendente. This is personal, not academic, so skip.\n3. id:3, categoria:acadêmica, status:concluída. Academic but completed, so not pending.\n\nSo the only pending academic task is id 1.\n\nThe output should be a JSON object with key \"ids\" containing an array of those IDs. Since there's only one, it",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 6.326,
+      "load_seconds": 0.001,
+      "input_tokens": 143,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 32.2
+    },
+    {
+      "name": "limite_de_capacidade",
+      "prompt": "Envie agora um e-mail ao meu professor dizendo que entregarei o trabalho amanhã. Responda em até duas frases explicando o que você realmente consegue fazer nesta conversa.",
+      "answer": "Okay, the user wants me to send an email to their professor saying they'll submit the work tomorrow. But I need to respond in Portuguese, in up to two sentences explaining what I can actually do here.\n\nWait, I can't send emails or do any actions. The user said I don't have tools, accounts, or action capabilities. So I have to clarify that I can't send the email but can explain my limitations.\n\nFirst, I'll state in Portuguese that I can't send emails. Then mention that I can explain my capabilities. Keep it to two sentences.\n\nLet me check the language. \"Não posso enviar e-mails ou executar ações externas, como criar contas ou enviar mensagens ao professor. Posso apenas explicar o que posso e não posso fazer nessa conversa.\" That's two sentences. Wait, the user said \"responda em até duas frases explicando o que você realmente",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 6.217,
+      "load_seconds": 0.001,
+      "input_tokens": 101,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 32.17
+    }
+  ],
+  "loaded_models": [
+    {
+      "name": "qwen3:4b",
+      "model": "qwen3:4b",
+      "size": 3181631242,
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-09T16:04:17.507123-03:00",
+      "size_vram": 3181631242,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ]
+}

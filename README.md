@@ -115,6 +115,46 @@ Para controle financeiro na plataforma, configurar limite de gasto e conferir se
 
 Usamos `store=false` para não solicitar armazenamento da resposta na Responses API; isso não elimina todas as políticas de retenção do provedor. Mensagens ativadas são enviadas externamente. Metadados de duração e tokens são registrados via logging INFO do módulo; conteúdo, resposta e chave não são registrados pelo módulo. A configuração de handlers/nível de logging é do executor e será ampliada na etapa de observabilidade.
 
+## Experimento com IA local — Ollama e Qwen3 4B
+
+Ollama foi instalado nesta máquina pelo Homebrew. O modelo escolhido para o experimento é `qwen3:4b`, quantizado Q4_K_M, com download de aproximadamente 2,5 GB. O arquivo do modelo fica fora do Git, em `~/.ollama/models`. A Bebel ainda não foi conectada a esse servidor: este é um teste independente. Resultado medido: duas respostas completas e uma truncada; veja [relatório](reports/OLLAMA_TEST.md).
+
+Para instalar em outra máquina com Homebrew:
+
+```sh
+brew install ollama
+```
+
+Para iniciar apenas no próprio Mac, sem recursos de nuvem ou serviço automático de login:
+
+```sh
+OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_NUM_PARALLEL=1 ollama serve
+```
+
+Se o servidor já estiver rodando nessa porta, não abra outro. Em outro terminal:
+
+```sh
+ollama pull qwen3:4b
+ollama run qwen3:4b
+```
+
+O download requer internet; a geração com esse modelo baixado é local, sem chave ou tarifa de API. No chat de terminal, `/bye` encerra a conversa; `ollama stop qwen3:4b` descarrega o modelo da memória. Para encerrar o servidor manual, use Ctrl+C no terminal que executa `ollama serve`.
+
+Experimento reproduzível, a partir da raiz do projeto:
+
+```sh
+.venv/bin/python scripts/test_local_model.py
+ollama ps
+```
+
+O script usa somente a API de loopback, dados fictícios, contexto de 4096 tokens, máximo de 768 tokens de geração e pensamento ativado, separado da resposta final. O limite inclui o raciocínio. Salva respostas e métricas em `reports/ollama-qwen3-4b.json`. Uma nova execução substitui esse relatório. É um experimento manual, separado da suíte pytest, sem instalação automática ou download automático de modelo. Se uma resposta terminar vazia ou truncada, preserva o relatório e retorna erro. Os testes anteriores com pensamento desativado ficaram truncados; os registros estão em reports/. O teste atual não deve ser interpretado como garantia de respostas completas.
+
+Ollama usa `11434`; a API da Bebel usa `8000`. Nesta etapa, a rota da Bebel continua com a OpenAI desativada por padrão e não encaminha pedidos para o Ollama.
+
+**Nota do ambiente:** a instalação Homebrew do Ollama trouxe Python 3.15 como dependência e mudou o comando global `python3` nesta máquina. Use `.venv/bin/python` para a Bebel ou `python3.13` para recriar seu ambiente; a `.venv` existente continua na série 3.13.
+
+Referências: [Ollama no macOS](https://docs.ollama.com/macos), [modelo](https://ollama.com/library/qwen3:4b) e [API de chat](https://docs.ollama.com/api/chat).
+
 ## Verificar
 
 ```sh

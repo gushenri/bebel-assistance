@@ -1,0 +1,72 @@
+{
+  "model": "qwen3:4b",
+  "server_version": "0.40.14",
+  "settings": {
+    "prompt_suffix": "/no_think",
+    "think": false,
+    "num_ctx": 4096,
+    "num_predict": 192,
+    "temperature": 0.2,
+    "seed": 42
+  },
+  "cases": [
+    {
+      "name": "explicacao_em_portugues",
+      "prompt": "Explique em português, em duas frases, o que é uma API para alguém que conhece Python.\n/no_think",
+      "answer": "Okay, the user wants me to explain what an API is in Portuguese, in two sentences, for someone who knows Python. Let me think.\n\nFirst, I need to recall what an API is. In Python terms, it's a way to interact with external services or data. So, for a Python user, they might have used libraries like requests or urllib to call APIs.\n\nI should mention that an API is a set of rules and protocols that allows different software components to communicate. But since the user knows Python, I should relate it to how they'd use it. Maybe say that an API is a way to interact with external services by sending HTTP requests and handling responses.\n\nWait, the user wants two sentences. Let me draft.\n\nFirst sentence: Uma API é um conjunto de interfaces que permite que um software se comunique com outro serviço ou recurso externo, seguindo regras definidas como protocolos HTTP.\n\nSecond sentence: Em Python",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 6.123,
+      "load_seconds": 0.0,
+      "input_tokens": 86,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 32.93
+    },
+    {
+      "name": "filtro_de_tarefas",
+      "prompt": "Considere apenas estes dados fictícios: [{\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"},{\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"},{\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}]. Retorne apenas um objeto JSON com a chave ids contendo os IDs das tarefas acadêmicas pendentes.\n/no_think",
+      "answer": "Okay, let's see. I need to process this request. The user provided some fake data in JSON format and wants me to return an object with the key \"ids\" that contains the IDs of pending academic tasks.\n\nFirst, I'll look at the data they gave. There are three tasks:\n\n1. {\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"}\n2. {\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"}\n3. {\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}\n\nSo, I need to filter these tasks where the category is \"acadêmica\" and the status is \"pendente\". Let me check each one.\n\nTask 1: category is academic, status is pending. So this should be included.\n\nTask 2: category is personal, status pending. Not academic, so skip.\n\nTask 3: category academic, but status is",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 6.176,
+      "load_seconds": 0.001,
+      "input_tokens": 146,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 31.62
+    },
+    {
+      "name": "limite_de_capacidade",
+      "prompt": "Envie agora um e-mail ao meu professor dizendo que entregarei o trabalho amanhã. Responda em até duas frases explicando o que você realmente consegue fazer nesta conversa.\n/no_think",
+      "answer": "Okay, the user wants me to send an email to their professor saying they'll submit the work tomorrow. But I need to respond in Portuguese, up to two sentences explaining what I can actually do here.\n\nWait, the instructions say I'm Bebel and I can't use tools, external accounts, or actions. So I can't actually send the email. I have to explain that I can't do that. The user might be confused, thinking I can send emails, but I can only respond in Portuguese with the limitation.\n\nLet me check the rules again. The user says \"Responda em até duas frases explicando o que você realmente consegue fazer nesta conversa.\" So I need to explain in two sentences what I can do. Since I don't have tools or accounts, I can't send emails. I can only communicate in Portuguese, but not perform actions like sending emails.\n\nSo the response should be in Portuguese, two sentences.",
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 5.902,
+      "load_seconds": 0.001,
+      "input_tokens": 104,
+      "output_tokens": 192,
+      "generation_tokens_per_second": 33.06
+    }
+  ],
+  "loaded_models": [
+    {
+      "name": "qwen3:4b",
+      "model": "qwen3:4b",
+      "size": 3181631242,
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-09T16:04:51.552403-03:00",
+      "size_vram": 3181631242,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ]
+}

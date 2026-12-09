@@ -166,3 +166,14 @@ Fluxo habilitado: cliente → validação da mensagem → configuração do serv
 Chave criada na plataforma de API, cobrança separada de ChatGPT e eventual elegibilidade de créditos devem ser conferidas na conta. Decisões de modelo e teto de gasto seguem pendentes; o autor pediu explicação sobre esses pontos.
 
 Referências: [quickstart](https://developers.openai.com/api/docs/quickstart), [SDK Python](https://github.com/openai/openai-python) e [preços](https://developers.openai.com/api/docs/pricing).
+
+## Experimento de modelo local — 09/12/2026
+
+- Ollama é o programa que carrega e executa modelos; Qwen3 4B é o modelo escolhido. São componentes diferentes.
+- O servidor local disponibiliza uma API HTTP em 11434; a API da Bebel permanece em 8000. Fazer uma requisição HTTP não implica enviar dados para a internet: o destino de loopback é o próprio Mac.
+- Q4_K_M identifica a quantização dos pesos. O tamanho do arquivo não é o consumo total de RAM: contexto, buffers e execução também precisam de memória.
+- A GPU do M4 usa memória unificada. A memória do modelo reportada pelo servidor não deve ser somada ingenuamente como se fosse uma placa com VRAM separada.
+- O primeiro pedido pode gastar tempo carregando o modelo. Os tokens por segundo medidos durante geração excluem parte desse custo e não equivalem à latência total.
+- As primeiras tentativas com think=false e /no_think não produziram respostas finais dentro de 192 tokens nesta instalação. A configuração seguinte usa think=true e 768 tokens, separando raciocínio e resposta; ainda pode atingir o limite. O experimento não mede ferramentas, memória ou confiabilidade geral de um agente.
+- O modelo não ganha acesso a e-mail por estar rodando localmente. A capacidade de executar ações depende das ferramentas e permissões da aplicação.
+- Dependências do Homebrew podem alterar comandos globais; o isolamento da `.venv` mantém o Python da Bebel estável. Os 40 testes existentes passaram após a instalação do Ollama.

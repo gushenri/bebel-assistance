@@ -27,7 +27,8 @@ Plano inicial ajustável durante a construção. As fases originais são preserv
 - Fase 1: ambiente virtual e configuração Python preparados; Git inicializado localmente.
 - Fase 2: base HTTP entregue com saúde, entrada de mensagem, validação e testes de sucesso e erro, sem LLM.
 - Fase 3 em andamento: integração segura de texto preparada e testada por simulação, desativada por padrão.
-- Próximo marco: definir modelo e orçamento, configurar chave fora do Git e validar a primeira chamada real explicitamente autorizada.
+- Experimento local realizado: Ollama + Qwen3 4B no M4/16 GiB, dois casos completos e um truncado. Integração local à Bebel ainda pendente.
+- Próximo marco: ajustar ou comparar modelo local antes de conectar /messages. OpenAI permanece desativada; orçamento/chave só são necessários se retomarmos o provedor pago.
 
 ## Ajustes recomendados ao plano original
 

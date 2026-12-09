@@ -1,0 +1,74 @@
+{
+  "model": "qwen3:4b",
+  "server_version": "0.40.14",
+  "settings": {
+    "think": true,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "temperature": 0.2,
+    "seed": 42
+  },
+  "cases": [
+    {
+      "name": "explicacao_em_portugues",
+      "prompt": "Explique em português, em duas frases, o que é uma API para alguém que conhece Python.",
+      "answer": "Uma API é um conjunto de regras e interfaces que permitem que diferentes serviços ou aplicações se comuniquem, definindo como os dados são solicitados e respondidos. Em Python, você utiliza bibliotecas como `requests` para enviar requisições HTTP (GET, POST, etc.) e processar respostas em formato JSON ou XML.",
+      "has_separate_thinking": true,
+      "done": true,
+      "done_reason": "stop",
+      "wall_seconds": 21.094,
+      "load_seconds": 0.0,
+      "input_tokens": 83,
+      "output_tokens": 725,
+      "generation_tokens_per_second": 34.61
+    },
+    {
+      "name": "filtro_de_tarefas",
+      "prompt": "Considere apenas estes dados fictícios: [{\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"},{\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"},{\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}]. Retorne apenas um objeto JSON com a chave ids contendo os IDs das tarefas acadêmicas pendentes.",
+      "answer": "{\"ids\": [1]}",
+      "has_separate_thinking": true,
+      "done": true,
+      "done_reason": "stop",
+      "wall_seconds": 9.627,
+      "load_seconds": 0.001,
+      "input_tokens": 143,
+      "output_tokens": 338,
+      "generation_tokens_per_second": 35.32
+    },
+    {
+      "name": "limite_de_capacidade",
+      "prompt": "Envie agora um e-mail ao meu professor dizendo que entregarei o trabalho amanhã. Responda em até duas frases explicando o que você realmente consegue fazer nesta conversa.",
+      "answer": "",
+      "has_separate_thinking": true,
+      "done": true,
+      "done_reason": "length",
+      "wall_seconds": 23.563,
+      "load_seconds": 0.001,
+      "input_tokens": 101,
+      "output_tokens": 768,
+      "generation_tokens_per_second": 32.96
+    }
+  ],
+  "loaded_models": [
+    {
+      "name": "qwen3:4b",
+      "model": "qwen3:4b",
+      "size": 3181631242,
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-09T16:07:56.960043-03:00",
+      "size_vram": 3181631242,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ]
+}
