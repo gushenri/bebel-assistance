@@ -1,0 +1,9 @@
+[project]
+name = "bebel-assistance"
+version = "0.1.0"
+description = "Assistente pessoal de IA construída incrementalmente."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+# Metadados iniciais. Dependências e empacotamento entram quando houver aplicação.
