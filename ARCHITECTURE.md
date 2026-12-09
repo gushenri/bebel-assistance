@@ -121,3 +121,15 @@ Referências técnicas: [function calling](https://developers.openai.com/api/doc
 - Mensagens não são persistidas, devolvidas na confirmação nem enviadas externamente. Erros padrão de validação podem conter o valor inválido na resposta ao próprio cliente; não registrar corpos indiscriminadamente.
 - O limite do campo é uma regra do contrato, não um limite total do corpo HTTP ou defesa completa contra abuso. Controles de rede, autenticação e limites globais serão definidos antes de exposição remota.
 - Sem dependências novas. Agente, persistência e provedor continuam adiados.
+
+## Decisão adotada — integração de texto com IA (09/12/2026)
+
+- `config.py` lê configuração de variáveis de ambiente via Pydantic; IA desativada por padrão, sem modelo padrão e sem leitura automática de .env. Chave representada por SecretStr, sem exibição em repr.
+- `integrations/openai_client.py` concentra SDK oficial, instruções da Bebel, timeout, mapeamento de falhas e resultado tipado. Não introduzimos framework de agentes ou interface genérica de provedores.
+- `POST /messages` preserva confirmação offline. Com ativação explícita, chave e modelo, faz uma chamada assíncrona à Responses API e retorna texto, modelo e tokens de uso quando disponíveis.
+- Uma chamada por requisição, max_retries=0, store=false, sem ferramentas, histórico ou previous_response_id. URL da API oficial explícita para não herdar outro endpoint de uma variável genérica.
+- Prazo global com asyncio.timeout e timeout do SDK; limite de saída configurado e limitado a 1024 tokens. Falhas não são apresentadas como confirmação offline.
+- HTTP 502: provedor/saída incompleta; 503: configuração, autenticação, cota e conexão; 504: timeout. Erros não expõem mensagens privadas do SDK.
+- Logging de metadados da resposta inclui duração e tokens sem conteúdo. Não há orçamento acumulado implementado. Tokens não equivalem a custo sem conhecer a tarifa do modelo, modalidade e condições da conta.
+- SDK usa HTTPX2 nesta versão. Testes existentes usam HTTPX e os do provedor usam HTTPX2/MockTransport; ambos estão declarados. Nenhuma migração sem necessidade dos testes anteriores.
+- Testes têm ambiente isolado e bloqueiam criação de cliente sem simulação. Nenhuma chamada real foi feita; chave, modelo e orçamento seguem pendentes.

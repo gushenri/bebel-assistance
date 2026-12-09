@@ -2,7 +2,7 @@
 
 Projeto de assistente pessoal construído incrementalmente como formação prática em engenharia de software e inteligência artificial.
 
-**Estado em 09/12/2026:** API local com rota de saúde, entrada de mensagens e testes automatizados. Ainda não há banco de dados nem integração com IA ou outros serviços.
+**Estado em 09/12/2026:** API local com rota de saúde, entrada de mensagens e testes automatizados. Integração de texto com OpenAI implementada e testada por simulação, desativada por padrão. Ainda não há memória ou ferramentas.
 
 ## Ambiente local
 
@@ -58,7 +58,7 @@ curl -i http://127.0.0.1:8000/messages \
   -d '{"message":"Bebel, organize minhas tarefas"}'
 ```
 
-Resposta HTTP 200:
+Resposta HTTP 200 com IA desativada:
 
 ```json
 {
@@ -72,7 +72,48 @@ O campo `message` é obrigatório e deve ser texto de 1 a 4.000 caracteres, incl
 
 Corpo fora do contrato ou JSON malformado retorna HTTP **422**, com uma lista de problemas no campo `detail`. Por exemplo, `{"message":"   "}` é inválido. Esse é o formato padrão de validação do FastAPI; algumas mensagens técnicas de erro aparecem em inglês.
 
-Esta operação apenas confirma o recebimento durante a requisição: não salva histórico, não agenda trabalho e não chama IA ou ferramentas. O status 200 não significa que uma tarefa solicitada foi executada. Abrir `/messages` pela barra do navegador envia GET, não POST; use `/docs` ou o comando acima.
+Com a IA desativada (padrão), a operação apenas confirma o recebimento. Quando habilitada explicitamente no servidor, envia o texto à OpenAI e retorna a resposta. Em ambos os casos, não salva histórico, não agenda trabalho e não usa ferramentas. O status 200 não significa que uma tarefa solicitada foi executada. Abrir `/messages` pela barra do navegador envia GET, não POST; use `/docs` ou o comando acima.
+
+## Integração com IA — preparada, ainda desativada
+
+O SDK oficial usa a Responses API. Nenhuma chamada real foi feita na implementação; o teste do provedor usa transporte simulado e chave fictícia.
+
+| Variável | Padrão | Função |
+| --- | --- | --- |
+| BEBEL_AI_ENABLED | false | Autoriza o servidor a fazer chamadas reais quando true |
+| OPENAI_API_KEY | ausente | Chave privada da plataforma OpenAI API |
+| OPENAI_MODEL | vazio | ID do modelo escolhido; não há escolha automática |
+| BEBEL_MAX_OUTPUT_TOKENS | 256 | Limite por resposta, entre 16 e 1024 |
+| BEBEL_AI_TIMEOUT_SECONDS | 20 | Prazo de uma chamada, entre 1 e 60 segundos |
+
+`.env.example` documenta as variáveis, sem credenciais reais. O programa lê variáveis exportadas no ambiente do servidor; **não carrega `.env` automaticamente**. O servidor precisa ser reiniciado após mudar suas variáveis de ambiente.
+
+Para continuar sem custos de IA, não ative BEBEL_AI_ENABLED. Antes da ativação, escolher modelo e orçamento e configurar limites na plataforma. Não enviar a chave pelo chat, não colocá-la no código nem no frontend.
+
+Depois dessas decisões, a chave pode ser fornecida privadamente no terminal zsh do servidor:
+
+```sh
+read -rs 'OPENAI_API_KEY?Cole a chave da API (entrada oculta): '
+export OPENAI_API_KEY
+```
+
+Exporte também OPENAI_MODEL com o ID escolhido e BEBEL_AI_ENABLED=true somente quando quiser permitir chamadas pagas, depois inicie a API. Para desativar, exporte BEBEL_AI_ENABLED=false e reinicie o servidor. Esta etapa não escolheu um modelo nem autorizou gasto.
+
+No modo habilitado, a resposta HTTP 200 tem status `replied`, campo `reply`, `ai_enabled: true`, `model` e contagens `input_tokens` e `output_tokens` informadas pelo provedor (ou null se ausentes). Cada mensagem é independente; não há memória nem ações em contas externas.
+
+Falhas são explícitas: 502 para erro do provedor ou resposta incompleta/sem texto; 503 para configuração, autenticação, conexão ou cota; 504 para timeout. Detalhes privados do provedor não são devolvidos. Resposta incompleta e timeout podem ter consumido tokens; repetir manualmente pode gerar outro custo.
+
+### Custos e limites
+
+A chave é criada na [plataforma de API](https://platform.openai.com/api-keys). Cobrança de API é separada do ChatGPT; eventuais créditos promocionais dependem da conta. O login do Codex não configura uma chave para a Bebel. Referências: [chaves](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key) e [cobrança](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+
+O custo de texto depende dos tokens de entrada e saída e das tarifas do modelo. Tokens incluem instruções enviadas pela aplicação e podem incluir raciocínio na saída conforme o modelo; não equivalem a caracteres. Preços são apresentados em USD, e o custo em reais depende da conversão e cobrança aplicáveis. Consulte a [tabela oficial](https://developers.openai.com/api/docs/pricing).
+
+Os controles locais fazem uma chamada por mensagem, sem retentativa automática, com limite de saída e prazo máximo. Eles **não implementam teto acumulado em reais/dólares**, nem limitam o número total de mensagens ou chamadas simultâneas.
+
+Para controle financeiro na plataforma, configurar limite de gasto e conferir se **Enforce a hard limit** está ativo; um alerta sozinho não bloqueia chamadas. Limite mensal por chave também pode estar disponível. A aplicação da restrição pode ter atraso. Ver [limites de projeto e chave](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform). Se comprar créditos pré-pagos, conferir a recarga automática; o saldo não é um corte instantâneo de consumo. Ver [pré-pago](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing).
+
+Usamos `store=false` para não solicitar armazenamento da resposta na Responses API; isso não elimina todas as políticas de retenção do provedor. Mensagens ativadas são enviadas externamente. Metadados de duração e tokens são registrados via logging INFO do módulo; conteúdo, resposta e chave não são registrados pelo módulo. A configuração de handlers/nível de logging é do executor e será ampliada na etapa de observabilidade.
 
 ## Verificar
 
@@ -81,7 +122,7 @@ Esta operação apenas confirma o recebimento durante a requisição: não salva
 .venv/bin/python -m pip check
 ```
 
-Os testes em `backend/tests/` passam pela aplicação HTTP em memória, sem abrir porta nem acessar serviços externos. Cobrem saúde, recebimento explícito sem IA, limites, tipos inválidos, espaços, campos extras e JSON malformado.
+Os testes em `backend/tests/` passam pela aplicação HTTP em memória, sem abrir porta nem acessar serviços externos. Cobrem saúde, recebimento offline, validação, resposta de IA simulada, parâmetros enviados ao SDK, erros, timeout, limites e ausência de exposição de segredos. A suíte bloqueia criação de cliente real sem transporte simulado.
 
 ## Começar ou retomar
 

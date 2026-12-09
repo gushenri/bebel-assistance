@@ -1,27 +1,29 @@
 # Progresso
 
-Atualizado em 09/12/2026, horário de referência America/Sao_Paulo.
+Atualizado em 09/12/2026, referência America/Sao_Paulo.
 
 ## Estado atual
 
-- Modo: implementação direta com explicações durante o trabalho, sem exercícios obrigatórios.
-- Fases 0 e 1: documentação, ambiente Python 3.13 e Git preparados.
-- Fase 2: base HTTP implementada com `GET /health` e `POST /messages` em backend/app/main.py.
-- Mensagem obrigatória, string estrita de 1 a 4.000 caracteres; rejeita whitespace puro, campos extras e tipos incorretos. JSON inválido e dados fora do contrato retornam 422.
-- Confirmação HTTP 200 com `status: received`, detalhe de IA desconectada e `ai_enabled: false`.
-- Mensagem não é salva, enviada externamente ou executada. Nenhuma IA, banco ou credencial configurados.
-- Documentação interativa em /docs inclui a operação POST.
-- Dependências mantidas; sem instalações novas neste incremento.
-- Git local na branch main, sem remoto.
-- O usuário iniciou seu próprio servidor na porta 8000 anteriormente; este incremento não encerrou nem reiniciou esse processo. Reiniciar manualmente para carregar o novo código.
+- Modo: implementação direta com explicações, sem exercícios obrigatórios.
+- Fases 0 a 2: documentação, ambiente, Git, saúde e entrada validada de mensagens implementados.
+- Fase 3 em andamento: SDK oficial OpenAI instalado e integração assíncrona de texto implementada em integrations/openai_client.py.
+- Configuração em config.py e .env.example; leitura somente do ambiente, sem carregar .env automaticamente.
+- IA desativada por padrão e sem modelo padrão. A confirmação offline de POST /messages foi preservada.
+- Quando habilitada no servidor com chave e modelo, a rota retorna resposta de IA e tokens. Uma chamada por mensagem, sem retries, máximo padrão 256 tokens e timeout de 20 segundos.
+- Erros de configuração, autenticação, conexão, cota, prazo e saída incompleta tratados sem exposição de detalhes privados.
+- Nenhuma credencial real foi lida, criada ou configurada. Nenhuma chamada real, compra de crédito ou alteração na conta do provedor foi feita.
+- Não existe memória, ferramenta ou limite financeiro acumulado implementado.
+- Servidor anterior do usuário não foi alterado; precisa ser reiniciado para carregar mudanças e configuração.
 
 ## Próximo passo
 
-Fase 3: escolher provedor/modelo e teto de gasto antes da primeira chamada paga, configurar credencial fora do Git e implementar a primeira resposta real de IA com limites, prazo máximo e tratamento de falhas. Não inventar credenciais nem presumir orçamento aprovado.
+O autor perguntou se consegue chave pelo Codex e como funciona teto de gastos. Explicar criação da chave na plataforma de API, separação de cobrança, tokens e controles de gasto. Modelo e orçamento ainda não definidos. Não autorizar chamada paga por inferência; prosseguir com preparação e testes sem custos até definição.
 
-## Verificações do incremento
+Depois das escolhas, orientar configuração privada da chave e fazer uma primeira chamada pequena explicitamente autorizada. Não pedir chave no chat nem mostrar variáveis secretas.
 
-- Suíte completa: 18 testes passaram sem avisos, cobrindo saúde, mensagens válidas, limites, tipos inválidos, campos extras e JSON malformado.
-- pip check: nenhuma dependência quebrada.
-- Contrato OpenAPI e documentação local verificados.
-- Nenhuma chamada externa ou servidor adicional necessário aos testes deste incremento.
+## Verificações
+
+- 40 testes passaram com SDK real e transporte simulado, sem rede ou gasto.
+- Casos cobertos: validação HTTP, offline, sucesso de IA, parâmetros, configuração inválida, chave/modelo ausentes, erros HTTP, timeout de rede e global, saída vazia/incompleta, uso ausente e segredo redigido.
+- Dependências diretas/transitivas registradas e pip check sem conflitos.
+- Documentação, contrato e exclusão do .env.example/.env verificados antes do commit.

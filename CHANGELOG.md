@@ -38,3 +38,11 @@
 - Preservado formato padrão HTTP 422 para erros de validação.
 - Suíte completa: 18 testes passaram, incluindo saúde e os casos de sucesso, limite e falha da entrada de mensagens.
 - Atualizados README, arquitetura, roadmap, progresso e explicações; nenhuma dependência nova.
+
+### Integração de texto com OpenAI preparada
+
+- Adicionados SDK oficial, configuração por ambiente e módulo de integração assíncrona via Responses API.
+- Preservado modo offline por padrão; ativação explícita, chave e modelo são necessários para chamadas reais.
+- Implementados limite de saída, prazo máximo, ausência de retries, resposta com uso e tratamento sanitizado de erros.
+- Adicionados .env.example, testes com SDK real e transporte simulado, isolamento de credenciais e documentação de custos.
+- 40 testes passaram; nenhuma chamada paga, compra ou configuração de credencial real realizada. Modelo, orçamento e teste real ainda pendentes.

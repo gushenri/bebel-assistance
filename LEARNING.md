@@ -148,3 +148,21 @@ O fluxo agora é cliente → JSON → validação Pydantic → função de receb
 O servidor iniciado sem `--reload` precisa ser reiniciado para carregar alterações no código. Reiniciar esse processo não instala dependências nem altera arquivos.
 
 Referências: [corpo de requisição](https://fastapi.tiangolo.com/tutorial/body/) e [validadores Pydantic](https://docs.pydantic.dev/latest/concepts/validators/).
+
+## Integração de texto — implementação de 09/12/2026
+
+Fluxo habilitado: cliente → validação da mensagem → configuração do servidor → cliente assíncrono OpenAI → resposta textual e uso → JSON ao cliente. Quando desativado, o fluxo encerra na confirmação anterior sem chamar o SDK.
+
+- **SDK:** biblioteca oficial que monta e interpreta requisições à API externa. A Bebel continua sendo uma API própria; ela agora pode consumir outra API.
+- **Variáveis de ambiente:** configuração do processo, separada do código. Uma chave existente na máquina não ativa IA sozinha. `.env.example` é apenas documentação e não é lido automaticamente.
+- **SecretStr:** reduz exposição acidental na representação de configurações; não criptografa o ambiente ou substitui proteção de credenciais.
+- **AsyncOpenAI e await:** aguardam a rede sem bloquear todo o servidor. O contexto async fecha o cliente ao terminar.
+- **Timeout e retries:** limitamos a espera total e desativamos repetições automáticas. Uma falha local não prova que o provedor não processou ou cobrou a chamada.
+- **max_output_tokens:** limita a geração, não o número de mensagens nem um orçamento mensal. Alguns modelos gastam parte da saída em raciocínio; uma resposta pode terminar incompleta.
+- **store=false:** não solicita armazenamento da resposta para recuperação posterior; não significa ausência de toda retenção no provedor.
+- **Teste de transporte:** usamos o SDK real com respostas HTTP simuladas, validando parâmetros, interpretação e erros sem consumir API.
+- **Custos:** entrada + saída, cobradas conforme modelo. Teto financeiro exige definir orçamento e controles apropriados; alertas e limites de tokens têm funções diferentes.
+
+Chave criada na plataforma de API, cobrança separada de ChatGPT e eventual elegibilidade de créditos devem ser conferidas na conta. Decisões de modelo e teto de gasto seguem pendentes; o autor pediu explicação sobre esses pontos.
+
+Referências: [quickstart](https://developers.openai.com/api/docs/quickstart), [SDK Python](https://github.com/openai/openai-python) e [preços](https://developers.openai.com/api/docs/pricing).
