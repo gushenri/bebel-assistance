@@ -1,0 +1,12 @@
+{
+  "controls": [
+    {
+      "sid": "accentColor",
+      "label": "Rosa Bebel"
+    },
+    {
+      "sid": "secondaryColor",
+      "label": "Ciano Bebel"
+    }
+  ]
+}

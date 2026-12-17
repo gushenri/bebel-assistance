@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "seconds": 1.265,
+  "body": {
+    "status": "replied",
+    "reply": "Não, eu não consigo enviar e-mails por você.",
+    "ai_enabled": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "input_tokens": 95,
+    "output_tokens": 13
+  }
+}

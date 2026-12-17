@@ -29,3 +29,29 @@ data/
 
 # Arquivos do sistema
 .DS_Store
+
+# Front-end
+node_modules/
+
+# Publicação: materiais pessoais e arquivos de referência não usados no build
+*.pdf
+*.zip
+*.p12
+*.pfx
+*.mobileprovision
+*.har
+*.heapsnapshot
+.npmrc
+.netrc
+.ssh/
+.aws/
+.codex/
+.agents/
+
+# Somente os vetores usados pela aplicação entram nesta pasta.
+/img_marca/*
+!/img_marca/bebel-logo-fundo-escuro.svg
+!/img_marca/bebel-simbolo-rosa.svg
+!/img_marca/bebel-simbolo-marfim.svg
+!/img_marca/bebel-logo-fundo-claro.svg
+!/img_marca/LOGO.md

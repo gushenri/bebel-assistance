@@ -6,6 +6,12 @@ Assistente pessoal para a rotina pessoal, acadêmica e profissional. O projeto t
 
 Usuário inicial: o próprio autor. Plataformas futuras: iPhone e MacBook, por dashboard e PWA; integração futura com Siri e voz.
 
+## Direção do front-end — decisão de 16/12/2026
+
+Site de uso pessoal. O objetivo visual é uma experiência cinematográfica, interativa e diferente, centrada na presença da Bebel. Não há objetivo de vender um produto; apresentação comercial, argumentos de venda e funil de conversão não orientam a interface.
+
+Atmosfera, profundidade, composição e resposta às interações conduzem a experiência. Textos devem ajudar no uso, com acesso claro à conversa e aos controles. Movimento deve respeitar pausa, movimento reduzido e uso por toque/teclado. Esta é uma direção adotada; a revisão visual correspondente ainda não foi implementada.
+
 ## Capacidades progressivas
 
 - Agente central com comunicação por texto e, depois, voz.
@@ -44,3 +50,7 @@ Segurança e testes em todas as fases; controle de custo; permissões mínimas; 
 - Escolher modelo e teto de gasto antes da primeira chamada paga.
 - Definir retenção e exclusão de histórico antes de persistir dados reais.
 - Validar versões e ferramentas do ambiente na fase 1.
+
+## Requisito adotado — Personal AI Companion (16/12/2026)
+
+Companion Mode é a entrada, em viewport dinâmica única, Bebel oficial protagonista. Navegação discreta, painéis contextuais, texto real, modos de foco/ambiente e estados ligados à execução. Não usar landing page/rolagem comercial. Voz, Mini Companion e módulos futuros só devem indicar execução quando integrados. Primeira implementação descrita em frontend/design/COMPANION.md.

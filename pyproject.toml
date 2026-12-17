@@ -11,6 +11,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi==0.166.0",
     "openai==3.66.0",
+    "httpx2==2.18.1",
     "pydantic==2.14.4",
     "uvicorn==0.56.0",
 ]
@@ -19,7 +20,6 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
     "httpx==0.29.0",
-    "httpx2==2.18.1",
 ]
 
 [tool.setuptools.packages.find]

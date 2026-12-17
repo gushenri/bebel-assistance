@@ -1,0 +1,32 @@
+[
+  {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "file": "ibm-plex-mono-400.ttf",
+    "source": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n5ig.ttf"
+  },
+  {
+    "family": "Manrope",
+    "weight": "400",
+    "file": "manrope-400.ttf",
+    "source": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf"
+  },
+  {
+    "family": "Manrope",
+    "weight": "600",
+    "file": "manrope-600.ttf",
+    "source": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F.ttf"
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": "400",
+    "file": "space-grotesk-400.ttf",
+    "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf"
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": "500",
+    "file": "space-grotesk-500.ttf",
+    "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7aUUsj.ttf"
+  }
+]

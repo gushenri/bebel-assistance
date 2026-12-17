@@ -1,0 +1,82 @@
+{
+  "version": {
+    "version": "0.40.14"
+  },
+  "template": "{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}{{ .System }}\n\n{{ end }}\n{{- if .Tools }}# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}{{ end }}\n{{- if .ToolCalls }}\n{{- range .ToolCalls }}\n<tool_call>\n{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n</tool_call>\n{{- end }}\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n<think>\n{{ end }}\n{{- end }}",
+  "thinking": {
+    "values": [
+      true
+    ],
+    "default": true
+  },
+  "cases": [
+    {
+      "name": "chat_false",
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "keep_alive": "5m",
+        "options": {
+          "num_ctx": 4096,
+          "num_predict": 192,
+          "temperature": 0.2,
+          "seed": 42
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Você é Bebel. Responda em português. Você não tem ferramentas, contas externas ou capacidade de executar ações; não afirme ter executado uma ação."
+          },
+          {
+            "role": "user",
+            "content": "Considere apenas estes dados fictícios: [{\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"},{\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"},{\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}]. Retorne apenas um objeto JSON com a chave ids contendo os IDs das tarefas acadêmicas pendentes."
+          }
+        ]
+      },
+      "answer": "Okay, let's see. I need to process this data and return a JSON object with the key \"ids\" that contains the IDs of pending academic tasks.\n\nFirst, the user provided a list of three fake data points. Each has an id, category, and status. The task is to find the academic tasks that are pending.\n\nLet me go through each item:\n\n1. id:1, categoria:acadêmica, status:pendente. So this is academic and pending. Should be included.\n2. id:2, categoria:pessoal, status:pendente. This is personal, not academic, so skip.\n3. id:3, categoria:acadêmica, status:concluída. Academic but completed, so not pending.\n\nSo the only pending academic task is id 1.\n\nThe output should be a JSON object with key \"ids\" containing an array of those IDs. Since there's only one, it",
+      "has_thinking": false,
+      "done_reason": "length",
+      "output_tokens": 192,
+      "seconds": 8.795
+    },
+    {
+      "name": "raw_closed",
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "keep_alive": "5m",
+        "options": {
+          "num_ctx": 4096,
+          "num_predict": 192,
+          "temperature": 0.2,
+          "seed": 42
+        },
+        "raw": true,
+        "prompt": "<|im_start|>system\nVocê é Bebel. Responda em português. Você não tem ferramentas, contas externas ou capacidade de executar ações; não afirme ter executado uma ação.<|im_end|>\n<|im_start|>user\nConsidere apenas estes dados fictícios: [{\"id\":1,\"categoria\":\"acadêmica\",\"status\":\"pendente\"},{\"id\":2,\"categoria\":\"pessoal\",\"status\":\"pendente\"},{\"id\":3,\"categoria\":\"acadêmica\",\"status\":\"concluída\"}]. Retorne apenas um objeto JSON com a chave ids contendo os IDs das tarefas acadêmicas pendentes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+      },
+      "answer": "Okay, let's see. I need to process this request. The user wants me to return a JSON object with the key \"ids\" that contains the IDs of pending academic tasks.\n\nFirst, I'll look at the provided data. It's a list of three fake tasks. Let me parse each one.\n\nThe first task has id 1, categoria \"acadêmica\", status \"pendente\". So that's academic and pending.\n\nSecond task: id 2, categoria \"pessoal\", status \"pendente\". Personal and pending.\n\nThird task: id 3, categoria \"acadêmica\", status \"concluída\". Academic but completed.\n\nThe user wants pending academic tasks. So I need to filter for tasks where categoria is \"acadêmica\" and status is \"pendente\".\n\nLooking at the list, only the first task (id 1) meets both conditions. The third task is academic but completed, so it's",
+      "has_thinking": false,
+      "done_reason": "length",
+      "output_tokens": 192,
+      "seconds": 6.25
+    }
+  ],
+  "model_identity": {
+    "general.architecture": "qwen3",
+    "general.basename": "Qwen3",
+    "general.file_type": 15,
+    "general.finetune": "Thinking",
+    "general.license": "apache-2.0",
+    "general.license.link": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507/blob/main/LICENSE",
+    "general.parameter_count": 4022468096,
+    "general.quantization_version": 2,
+    "general.size_label": "4B",
+    "general.tags": [
+      "text-generation"
+    ],
+    "general.type": "model",
+    "general.version": "2507"
+  }
+}

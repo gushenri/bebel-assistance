@@ -1,0 +1,40 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "cases": [
+    {
+      "prompt": "Consulte as tarefas fictícias acadêmicas pendentes e liste seus IDs e títulos.",
+      "status": 200,
+      "body": {
+        "status": "replied",
+        "reply": "ID: 1  \nTítulo: Revisar capítulo de Python  \n\nObservação: Esta tarefa é fictícia.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 636,
+        "output_tokens": 58
+      },
+      "seconds": 4.422,
+      "events": [
+        "local_tool run_id=9919c4420ca54871937cf7fa987fc5fb tool=listar_tarefas status=completed",
+        "local_ai_response run_id=9919c4420ca54871937cf7fa987fc5fb status=completed duration_ms=4414 input_tokens=636 output_tokens=58"
+      ]
+    },
+    {
+      "prompt": "Consulte as tarefas fictícias profissionais pendentes.",
+      "status": 200,
+      "body": {
+        "status": "replied",
+        "reply": "Não há tarefas profissionais pendentes registradas neste conjunto de dados fictícios. As tarefas listadas são fictícias e não representam atividades reais.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 588,
+        "output_tokens": 71
+      },
+      "seconds": 2.572,
+      "events": [
+        "local_tool run_id=b394447e9cd14376ab77798660deb0e3 tool=listar_tarefas status=completed",
+        "local_ai_response run_id=b394447e9cd14376ab77798660deb0e3 status=completed duration_ms=2571 input_tokens=588 output_tokens=71"
+      ]
+    }
+  ],
+  "loaded_models_after": 0
+}

@@ -1,185 +1,224 @@
-# Bebel — assistente pessoal de IA
+<div align="center">
+  <img src="img_marca/bebel-simbolo-rosa.svg" alt="Símbolo da Bebel: laço com pata" width="92">
+  <h1>bebel.</h1>
+  <p><strong>Inteligência com alma. Seu universo pessoal.</strong></p>
+  <p>Uma assistente pessoal em construção, com presença visual, IA local e ferramentas com limites explícitos.</p>
+  <p><a href="#começar">Começar</a> · <a href="#o-que-já-funciona">Funcionalidades</a> · <a href="#segurança-e-privacidade">Segurança</a> · <a href="#documentação">Documentação</a></p>
+</div>
 
-Projeto de assistente pessoal construído incrementalmente como formação prática em engenharia de software e inteligência artificial.
+![Bebel no desktop: mascote central, ambiente cósmico, conversa e controles](docs/images/bebel-desktop.jpg)
 
-**Estado em 09/12/2026:** API local com rota de saúde, entrada de mensagens e testes automatizados. Integração de texto com OpenAI implementada e testada por simulação, desativada por padrão. Ainda não há memória ou ferramentas.
+> **Projeto pessoal e experimental.** Execução local; IA desligada por padrão. Publicar o código no GitHub não disponibiliza a API na internet.
 
-## Ambiente local
+## Uma companhia com identidade
 
-Pré-requisitos: Python 3.13 (validado localmente com 3.13.9) e Git. Use uma versão corrigida da série 3.13 ao preparar outra máquina; a versão validada aqui não é uma recomendação de patch mais recente.
+A Bebel combina uma experiência visual inspirada na sua mascote com uma aplicação de verdade: interface em TypeScript, API em Python e chamadas de ferramentas validadas pelo código. O objetivo é construir uma assistente útil aos poucos, com explicações, testes e segurança desde o início.
 
-Na pasta do projeto:
+## O que já funciona
+
+| Recurso | Estado atual |
+| --- | --- |
+| Companion Experience | Interface responsiva, mascote reativa, partículas, iluminação, modos Companion/Foco/Ambiente e pausa |
+| Conversa por texto | Interface conectada à API local, com estados de envio, interrupção, offline e falha |
+| IA local | Ollama + Qwen3 4B Instruct, habilitado explicitamente, sem fallback para nuvem |
+| Tarefas | Consulta de dados **fictícios**, com filtros validados; sem banco de tarefas pessoal |
+| Agenda | Dados simulados por padrão; integração opcional Google Calendar **somente leitura** |
+| OpenAI | Adaptador implementado e testado por simulação; exige chave/modelo e ativação explícita |
+
+**Ainda não implementados:** memória entre mensagens, histórico persistente, envio de e-mail, edição de eventos, voz, anexos e automações. Alguns controles e painéis representam funcionalidades futuras; sua presença na interface não significa integração concluída.
+
+<details>
+<summary><strong>Ver a experiência no celular</strong></summary>
+<br>
+<p align="center"><img src="docs/images/bebel-mobile.jpg" alt="Interface móvel da Bebel com mascote, modos e campo de conversa" width="300"></p>
+</details>
+
+## Começar
+
+Pré-requisitos: **Python 3.13**, **Node.js com npm** e Git. O frontend foi validado com Node.js 24. Dependências Python fixadas em `requirements-dev.lock`; dependências do frontend em `frontend/package-lock.json`.
+
+Clone este repositório pelo botão **Code** do GitHub e entre na pasta clonada. Na raiz:
 
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
-python --version
 python -m pip install -r requirements-dev.lock
 python -m pip install --no-build-isolation --no-deps -e .
 python -m pip check
 ```
 
-O ambiente `.venv` já foi criado nesta máquina; para usá-lo em um novo terminal, basta executar `source .venv/bin/activate`. Para sair, use `deactivate`. Também é possível chamar `.venv/bin/python` diretamente, sem ativação.
-
-`pyproject.toml` declara as dependências diretas e a configuração do pacote. `requirements-dev.lock` registra as versões exatas das dependências diretas e transitivas do ambiente de desenvolvimento validado com Python 3.13 no macOS. A instalação editável (`-e .`) registra o pacote local e permite refletir alterações sem reinstalá-lo. Os comandos de execução e teste também indicam explicitamente a pasta `backend`, evitando depender da descoberta automática do pacote. O lock inclui setuptools, usado para essa instalação; por isso usamos `--no-build-isolation --no-deps` após instalar o lock. Ao mudar de plataforma ou Python, validar novamente as dependências.
-
-`.python-version` comunica a série de Python a gerenciadores compatíveis; não instala nem troca o Python sozinho. `.gitignore` exclui ambiente virtual, caches, credenciais e dados locais do Git. Essas exclusões não criptografam arquivos nem removem segredos já versionados.
-
-O repositório Git é local, com branch `main`. Nenhum repositório remoto ou publicação no GitHub foi configurado. Para inspecionar alterações:
-
-```sh
-git status
-git diff
-```
-
-## Executar a API
-
-A partir da raiz, com as dependências instaladas:
+**Terminal 1 — API:**
 
 ```sh
 .venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-- Saúde: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health), com resposta `{"status":"ok"}` e status HTTP 200.
-- Documentação interativa: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
-- Contrato OpenAPI: [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json).
-
-O processo fica no terminal; encerre com `Ctrl+C`. Vincular a `127.0.0.1` limita o acesso à própria máquina. `/health` verifica apenas que a API responde, sem consultar banco ou provedor de IA. A raiz `/` não possui rota e retorna 404. A interface `/docs` usa recursos de CDN e pode precisar de internet no navegador; `/health` não depende dela.
-
-## Enviar uma mensagem
-
-Se o servidor já estava aberto antes desta alteração, encerre com `Ctrl+C` e execute novamente o comando acima. O comando atual não recarrega alterações automaticamente.
-
-Em `/docs`, abra **POST /messages**, clique em **Try it out**, informe o JSON e clique em **Execute**. Também é possível usar outro terminal:
+**Terminal 2 — interface:**
 
 ```sh
-curl -i http://127.0.0.1:8000/messages \
-  -H 'Content-Type: application/json' \
-  -d '{"message":"Bebel, organize minhas tarefas"}'
+cd frontend
+npm ci
+npm run dev
 ```
 
-Resposta HTTP 200 com IA desativada:
+Abra **http://127.0.0.1:5173**. A interface encaminha `/api` para a API na porta 8000 usando o proxy do Vite. Com IA desligada, o envio apenas confirma o recebimento; não produz uma resposta de modelo nem executa uma tarefa.
 
-```json
-{
-  "status": "received",
-  "detail": "Mensagem recebida. A IA ainda não está conectada.",
-  "ai_enabled": false
-}
-```
+- Saúde da API: http://127.0.0.1:8000/health
+- Documentação interativa: http://127.0.0.1:8000/docs
+- Para encerrar os servidores: `Ctrl+C` em cada terminal.
 
-O campo `message` é obrigatório e deve ser texto de 1 a 4.000 caracteres, incluindo espaços e quebras de linha na contagem. Não pode conter apenas espaços, tabulações ou quebras de linha. O limite conta pontos de código Unicode, não bytes ou tokens. O texto não é alterado; campos extras são rejeitados.
+O Vite precisa de uma porta livre: `strictPort` impede trocar silenciosamente a porta. A documentação `/docs` pode precisar de internet para recursos de CDN.
 
-Corpo fora do contrato ou JSON malformado retorna HTTP **422**, com uma lista de problemas no campo `detail`. Por exemplo, `{"message":"   "}` é inválido. Esse é o formato padrão de validação do FastAPI; algumas mensagens técnicas de erro aparecem em inglês.
+## Ativar IA local
 
-Com a IA desativada (padrão), a operação apenas confirma o recebimento. Quando habilitada explicitamente no servidor, envia o texto à OpenAI e retorna a resposta. Em ambos os casos, não salva histórico, não agenda trabalho e não usa ferramentas. O status 200 não significa que uma tarefa solicitada foi executada. Abrir `/messages` pela barra do navegador envia GET, não POST; use `/docs` ou o comando acima.
-
-## Integração com IA — preparada, ainda desativada
-
-O SDK oficial usa a Responses API. Nenhuma chamada real foi feita na implementação; o teste do provedor usa transporte simulado e chave fictícia.
-
-| Variável | Padrão | Função |
-| --- | --- | --- |
-| BEBEL_AI_ENABLED | false | Autoriza o servidor a fazer chamadas reais quando true |
-| OPENAI_API_KEY | ausente | Chave privada da plataforma OpenAI API |
-| OPENAI_MODEL | vazio | ID do modelo escolhido; não há escolha automática |
-| BEBEL_MAX_OUTPUT_TOKENS | 256 | Limite por resposta, entre 16 e 1024 |
-| BEBEL_AI_TIMEOUT_SECONDS | 20 | Prazo de uma chamada, entre 1 e 60 segundos |
-
-`.env.example` documenta as variáveis, sem credenciais reais. O programa lê variáveis exportadas no ambiente do servidor; **não carrega `.env` automaticamente**. O servidor precisa ser reiniciado após mudar suas variáveis de ambiente.
-
-Para continuar sem custos de IA, não ative BEBEL_AI_ENABLED. Antes da ativação, escolher modelo e orçamento e configurar limites na plataforma. Não enviar a chave pelo chat, não colocá-la no código nem no frontend.
-
-Depois dessas decisões, a chave pode ser fornecida privadamente no terminal zsh do servidor:
-
-```sh
-read -rs 'OPENAI_API_KEY?Cole a chave da API (entrada oculta): '
-export OPENAI_API_KEY
-```
-
-Exporte também OPENAI_MODEL com o ID escolhido e BEBEL_AI_ENABLED=true somente quando quiser permitir chamadas pagas, depois inicie a API. Para desativar, exporte BEBEL_AI_ENABLED=false e reinicie o servidor. Esta etapa não escolheu um modelo nem autorizou gasto.
-
-No modo habilitado, a resposta HTTP 200 tem status `replied`, campo `reply`, `ai_enabled: true`, `model` e contagens `input_tokens` e `output_tokens` informadas pelo provedor (ou null se ausentes). Cada mensagem é independente; não há memória nem ações em contas externas.
-
-Falhas são explícitas: 502 para erro do provedor ou resposta incompleta/sem texto; 503 para configuração, autenticação, conexão ou cota; 504 para timeout. Detalhes privados do provedor não são devolvidos. Resposta incompleta e timeout podem ter consumido tokens; repetir manualmente pode gerar outro custo.
-
-### Custos e limites
-
-A chave é criada na [plataforma de API](https://platform.openai.com/api-keys). Cobrança de API é separada do ChatGPT; eventuais créditos promocionais dependem da conta. O login do Codex não configura uma chave para a Bebel. Referências: [chaves](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key) e [cobrança](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
-
-O custo de texto depende dos tokens de entrada e saída e das tarifas do modelo. Tokens incluem instruções enviadas pela aplicação e podem incluir raciocínio na saída conforme o modelo; não equivalem a caracteres. Preços são apresentados em USD, e o custo em reais depende da conversão e cobrança aplicáveis. Consulte a [tabela oficial](https://developers.openai.com/api/docs/pricing).
-
-Os controles locais fazem uma chamada por mensagem, sem retentativa automática, com limite de saída e prazo máximo. Eles **não implementam teto acumulado em reais/dólares**, nem limitam o número total de mensagens ou chamadas simultâneas.
-
-Para controle financeiro na plataforma, configurar limite de gasto e conferir se **Enforce a hard limit** está ativo; um alerta sozinho não bloqueia chamadas. Limite mensal por chave também pode estar disponível. A aplicação da restrição pode ter atraso. Ver [limites de projeto e chave](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform). Se comprar créditos pré-pagos, conferir a recarga automática; o saldo não é um corte instantâneo de consumo. Ver [pré-pago](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing).
-
-Usamos `store=false` para não solicitar armazenamento da resposta na Responses API; isso não elimina todas as políticas de retenção do provedor. Mensagens ativadas são enviadas externamente. Metadados de duração e tokens são registrados via logging INFO do módulo; conteúdo, resposta e chave não são registrados pelo módulo. A configuração de handlers/nível de logging é do executor e será ampliada na etapa de observabilidade.
-
-## Experimento com IA local — Ollama e Qwen3 4B
-
-Ollama foi instalado nesta máquina pelo Homebrew. O modelo escolhido para o experimento é `qwen3:4b`, quantizado Q4_K_M, com download de aproximadamente 2,5 GB. O arquivo do modelo fica fora do Git, em `~/.ollama/models`. A Bebel ainda não foi conectada a esse servidor: este é um teste independente. Resultado medido: duas respostas completas e uma truncada; veja [relatório](reports/OLLAMA_TEST.md).
-
-Para instalar em outra máquina com Homebrew:
-
-```sh
-brew install ollama
-```
-
-Para iniciar apenas no próprio Mac, sem recursos de nuvem ou serviço automático de login:
+Com Ollama instalado, inicie o serviço restrito à máquina:
 
 ```sh
 OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_NUM_PARALLEL=1 ollama serve
 ```
 
-Se o servidor já estiver rodando nessa porta, não abra outro. Em outro terminal:
+Em outro terminal, baixe o modelo avaliado (aproximadamente 2,5 GB):
 
 ```sh
-ollama pull qwen3:4b
-ollama run qwen3:4b
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-O download requer internet; a geração com esse modelo baixado é local, sem chave ou tarifa de API. No chat de terminal, `/bye` encerra a conversa; `ollama stop qwen3:4b` descarrega o modelo da memória. Para encerrar o servidor manual, use Ctrl+C no terminal que executa `ollama serve`.
-
-Experimento reproduzível, a partir da raiz do projeto:
+Reinicie a API na raiz com ativação explícita:
 
 ```sh
-.venv/bin/python scripts/test_local_model.py
-ollama ps
+BEBEL_AI_ENABLED=true BEBEL_AI_PROVIDER=ollama BEBEL_TOOLS_ENABLED=true \
+  .venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-O script usa somente a API de loopback, dados fictícios, contexto de 4096 tokens, máximo de 768 tokens de geração e pensamento ativado, separado da resposta final. O limite inclui o raciocínio. Salva respostas e métricas em `reports/ollama-qwen3-4b.json`. Uma nova execução substitui esse relatório. É um experimento manual, separado da suíte pytest, sem instalação automática ou download automático de modelo. Se uma resposta terminar vazia ou truncada, preserva o relatório e retorna erro. Os testes anteriores com pensamento desativado ficaram truncados; os registros estão em reports/. O teste atual não deve ser interpretado como garantia de respostas completas.
+Experimente: “Consulte as tarefas fictícias acadêmicas pendentes”. A agenda simulada usa eventos fixos em 10, 11 e 17 de dezembro de 2026; outros períodos podem retornar lista vazia. Cada mensagem é independente, mesmo que a interface mostre a conversa da sessão.
 
-Ollama usa `11434`; a API da Bebel usa `8000`. Nesta etapa, a rota da Bebel continua com a OpenAI desativada por padrão e não encaminha pedidos para o Ollama.
+**Limites:** contexto local de 4.096 tokens; até uma ferramenta e duas inferências por mensagem; saída de 256 tokens por chamada e prazo global de 20 segundos por padrão. A resposta da agenda é formatada pelo Python, sem segunda inferência. O modelo ainda pode escolher ferramenta ou intervalo incorretamente: confira o resultado. Não há retentativas automáticas. Timeout da API não garante interrupção imediata do processamento no provedor.
 
-**Nota do ambiente:** a instalação Homebrew do Ollama trouxe Python 3.15 como dependência e mudou o comando global `python3` nesta máquina. Use `.venv/bin/python` para a Bebel ou `python3.13` para recriar seu ambiente; a `.venv` existente continua na série 3.13.
+Para liberar a memória do modelo: `ollama stop qwen3:4b-instruct-2507-q4_K_M`.
 
-Referências: [Ollama no macOS](https://docs.ollama.com/macos), [modelo](https://ollama.com/library/qwen3:4b) e [API de chat](https://docs.ollama.com/api/chat).
+## Configuração
 
-## Verificar
+A aplicação lê o ambiente do processo. **Não carrega `.env` automaticamente**; `.env.example` é apenas referência sem segredos. Reinicie a API após mudar variáveis.
+
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `BEBEL_AI_ENABLED` | `false` | Habilita chamadas ao provedor |
+| `BEBEL_AI_PROVIDER` | `openai` | `ollama` ou `openai` |
+| `BEBEL_TOOLS_ENABLED` | `false` | Ferramentas registradas, disponíveis apenas com Ollama |
+| `BEBEL_CALENDAR_SOURCE` | `simulated` | `google` exige OAuth local |
+| `BEBEL_MAX_OUTPUT_TOKENS` | `256` | Entre 16 e 1.024, por chamada |
+| `BEBEL_AI_TIMEOUT_SECONDS` | `20` | Entre 1 e 60 segundos |
+| `OPENAI_API_KEY` | ausente | Credencial privada, apenas no backend |
+| `OPENAI_MODEL` | vazio | Modelo escolhido explicitamente para OpenAI |
+
+OpenAI usa a Responses API com `store=false`, sem fallback automático. Ativá-la envia mensagens ao provedor e pode gerar custos. Não existe teto financeiro acumulado na aplicação; defina orçamento e controles no provedor antes de ativar. `store=false` não elimina todas as políticas de retenção externas.
+
+<details>
+<summary><strong>Conectar Google Calendar — opcional e somente leitura</strong></summary>
+
+O padrão continua simulado. Para sua própria conta, habilite Calendar API no Google Cloud, configure o consentimento e crie um cliente OAuth do tipo aplicativo para computador. Salve o JSON **apenas localmente** em `data/google/credentials.json`.
+
+```sh
+mkdir -p data/google
+chmod 700 data/google
+chmod 600 data/google/credentials.json
+.venv/bin/python scripts/connect_google_calendar.py connect
+```
+
+Autorize no navegador. O fluxo utiliza PKCE, `state` e retorno em loopback. Depois, com Ollama iniciado, execute a API:
+
+```sh
+BEBEL_AI_ENABLED=true BEBEL_AI_PROVIDER=ollama BEBEL_TOOLS_ENABLED=true \
+  BEBEL_CALENDAR_SOURCE=google \
+  .venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+A aplicação consulta somente a agenda `primary`, usando o escopo `calendar.events.readonly`. O escopo concedido pelo Google pode permitir leitura de outras agendas acessíveis; o código limita a consulta a `primary`. Títulos reais não retornam ao modelo para redação da resposta. Limite de três páginas de 100 eventos; sem resultado parcial ou substituição silenciosa por dados simulados em caso de falha.
+
+Tokens ficam em `data/google/token.json`, em texto claro com permissões locais restritas, sem Keychain ou criptografia própria. Proteja a conta do computador e seus backups. Não use scripts de avaliação que salvam resultados com sua agenda real.
+
+Para revogar:
+
+```sh
+.venv/bin/python scripts/connect_google_calendar.py revoke
+```
+
+Se a revogação remota falhar, o token local é preservado para nova tentativa. Apagar o arquivo sozinho não revoga o acesso remoto.
+
+</details>
+
+## Como as partes se conectam
+
+```text
+Interface TypeScript / Vite
+         │ /api/messages → proxy local
+         ▼
+API FastAPI → valida entrada e configuração
+         │
+         ├── IA desligada → confirma recebimento
+         └── Ollama / OpenAI → resposta limitada
+                   │
+                   └── Ferramentas (somente Ollama)
+                         ├── tarefas fictícias
+                         └── agenda simulada / Google somente leitura
+```
+
+O modelo propõe chamadas; a aplicação verifica nome, argumentos e limites antes de executar. Não existe execução de shell ou código gerado pelo modelo.
+
+```text
+backend/app/       API, configuração, provedores e ferramentas
+backend/tests/     testes determinísticos com provedores simulados
+frontend/src/      interface, estados, animação e assets otimizados
+scripts/           OAuth e avaliações locais opcionais
+reports/           evidências de avaliação com dados simulados
+img_marca/         vetores usados pela interface e documentação
+docs/             imagens e orientações de publicação
+```
+
+## Verificação
+
+Na raiz, sem precisar ativar IA ou conectar contas:
 
 ```sh
 .venv/bin/python -m pytest
 .venv/bin/python -m pip check
 ```
 
-Os testes em `backend/tests/` passam pela aplicação HTTP em memória, sem abrir porta nem acessar serviços externos. Cobrem saúde, recebimento offline, validação, resposta de IA simulada, parâmetros enviados ao SDK, erros, timeout, limites e ausência de exposição de segredos. A suíte bloqueia criação de cliente real sem transporte simulado.
+No frontend:
 
-## Começar ou retomar
+```sh
+cd frontend
+npm test
+npm run build
+```
 
-1. Ler [PROGRESS.md](PROGRESS.md) para o estado atual.
-2. Consultar os conceitos em [LEARNING.md](LEARNING.md).
-3. Consultar a [arquitetura](ARCHITECTURE.md) e o [roadmap](ROADMAP.md) para orientar a implementação.
+Os testes do backend usam transportes simulados. Avaliações reais do modelo em `scripts/` são opcionais, exigem Ollama e não equivalem à cobertura dos testes determinísticos. Evidências e ressalvas estão em [reports/](reports/).
+
+## Segurança e privacidade
+
+- IA e ferramentas desligadas por padrão; agenda simulada até escolha explícita.
+- Credenciais, tokens, `.env`, dados, bancos, logs e materiais pessoais excluídos do Git.
+- Chaves nunca pertencem ao frontend, ao README ou a capturas de tela.
+- API e interface vinculadas a `127.0.0.1`. **Não há autenticação para exposição pública**; publicação do código não é autorização para hospedar a API em rede.
+- Conteúdo externo é dado não confiável. Ações externas sensíveis futuras exigirão aprovação vinculada aos argumentos exatos, idempotência e recuperação de falhas.
+
+Antes de publicar alterações, confira o [guia de publicação segura](docs/PUBLISHING.md). `.gitignore` não remove segredos já commitados; uma credencial exposta precisa ser revogada.
 
 ## Documentação
 
-| Arquivo | Conteúdo |
+| Documento | Conteúdo |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Regras de colaboração, ensino, engenharia e segurança |
-| [PROJECT.md](PROJECT.md) | Objetivos, escopo e critérios do MVP |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Componentes, fluxo, alternativas e decisões propostas |
-| [ROADMAP.md](ROADMAP.md) | Fases, entregas e critérios de passagem |
-| [PROGRESS.md](PROGRESS.md) | Progresso e próxima tarefa |
-| [LEARNING.md](LEARNING.md) | Conceitos e explicações do funcionamento do sistema |
-| [CHANGELOG.md](CHANGELOG.md) | Histórico de alterações reais |
+| [PROJECT.md](PROJECT.md) | Requisitos e escopo |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Decisões e desenho do sistema |
+| [DESIGN.md](DESIGN.md) | Direção visual |
+| [ROADMAP.md](ROADMAP.md) | Marcos concluídos e próximos passos |
+| [PROGRESS.md](PROGRESS.md) | Registro cronológico; as entradas finais refletem o estado mais recente |
+| [LEARNING.md](LEARNING.md) | Conceitos ligados ao código real |
+| [CHANGELOG.md](CHANGELOG.md) | Alterações realizadas |
+| [frontend/README.md](frontend/README.md) | Detalhes da interface |
 
-Modo padrão: **implementação direta com explicações durante o desenvolvimento**. Nenhuma funcionalidade é considerada implementada apenas por estar descrita aqui.
+As fontes distribuídas em `frontend/src/assets/fonts/` acompanham seus arquivos de licença. Marca, mascote e gráficos têm origens distintas; este repositório não concede automaticamente licença de reutilização desses materiais. Não há licença geral de código definida nesta etapa.
+
+---
+
+<p align="center"><strong>bebel.</strong> · Construída aos poucos, com cuidado em cada detalhe.</p>

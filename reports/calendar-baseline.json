@@ -1,0 +1,303 @@
+{
+  "reference_utc": null,
+  "mode": "baseline",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "cases": [
+    {
+      "name": "dia_explicito",
+      "prompt": "Consulte os eventos simulados de 10 de dezembro de 2026 em America/Sao_Paulo. Liste IDs, títulos e horários de todos os eventos.",
+      "expected_interval": [
+        "2026-12-10",
+        "2026-12-11",
+        "America/Sao_Paulo"
+      ],
+      "status": 200,
+      "seconds": 14.036,
+      "body": {
+        "status": "replied",
+        "reply": "Os eventos simulados de 10 de dezembro de 2026 no fuso horário America/Sao_Paulo são os seguintes:\n\n- **ID**: evento-1  \n  **Título**: Reunião de estudo (simulada)  \n  **Horário**: 09:00 – 10:00\n\n- **ID**: serie-1-10  \n  **Título**: Revisão recorrente (simulada)  \n  **Horário**: 16:00 – 16:30\n\n- **ID**: evento-3  \n  **Título**: Plantão noturno (simulado)  \n  **Horário**: 23:30 – 00:30 (passa para 11 de dezembro)\n\n---\n\n⚠️ **Observação**: Esses dados são fictícios e gerados por uma agenda simulada. A agenda não está conectada ao Google Calendar e não reflete nenhum calendário real. As informações são apenas para demonstração.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 1331,
+        "output_tokens": 287
+      },
+      "tool_calls": [
+        {
+          "name": "consultar_eventos",
+          "arguments": {
+            "data_inicio": "2026-12-10",
+            "data_fim": "2026-12-11",
+            "fuso": "America/Sao_Paulo"
+          },
+          "result": {
+            "source": "agenda simulada; não conectada ao Google Calendar",
+            "fuso": "America/Sao_Paulo",
+            "fuso_agenda": "America/Sao_Paulo",
+            "data_inicio": "2026-12-10",
+            "data_fim": "2026-12-11",
+            "events": [
+              {
+                "id": "evento-1",
+                "titulo": "Reunião de estudo (simulada)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T09:00:00-03:00",
+                "fim": "2026-12-10T10:00:00-03:00",
+                "serie": null
+              },
+              {
+                "id": "serie-1-10",
+                "titulo": "Revisão recorrente (simulada)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T16:00:00-03:00",
+                "fim": "2026-12-10T16:30:00-03:00",
+                "serie": "serie-1"
+              },
+              {
+                "id": "evento-3",
+                "titulo": "Plantão noturno (simulado)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T23:30:00-03:00",
+                "fim": "2026-12-11T00:30:00-03:00",
+                "serie": null
+              }
+            ]
+          }
+        }
+      ],
+      "correct_tool_and_interval": true,
+      "text_review": "aprovado na inspeção manual desta amostra; sem garantia geral"
+    },
+    {
+      "name": "dia_inteiro",
+      "prompt": "Quais os eventos simulados em 11 de dezembro de 2026 em America/Sao_Paulo? Liste IDs, títulos e horários ou dia inteiro.",
+      "expected_interval": [
+        "2026-12-11",
+        "2026-12-12",
+        "America/Sao_Paulo"
+      ],
+      "status": 200,
+      "seconds": 11.087,
+      "body": {
+        "status": "replied",
+        "reply": "Os eventos simulados em 11 de dezembro de 2026, no fuso horário America/Sao_Paulo, são os seguintes:\n\n- **ID**: evento-3  \n  **Título**: Plantão noturno (simulado)  \n  **Horário**: De 23h30 do dia 10 de dezembro até 00h30 do dia 11 de dezembro (transição entre dias)\n\n- **ID**: evento-2  \n  **Título**: Atividade de dia inteiro (simulada)  \n  **Horário**: Dia inteiro de 11 de dezembro de 2026 (do início do dia até o fim do dia)\n\n---\n\n⚠️ **Observação**: Esses dados são fictícios e provenientes de uma agenda simulada, não conectada ao Google Calendar. O horário do evento \"Plantão noturno\" atravessa a data de 10 para 11 de dezembro, portanto não ocorre completamente no dia 11 de dezembro. O evento \"Atividade de dia inteiro\" está definido como dia inteiro no dia 11.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 1200,
+        "output_tokens": 316
+      },
+      "tool_calls": [
+        {
+          "name": "consultar_eventos",
+          "arguments": {
+            "data_inicio": "2026-12-11",
+            "data_fim": "2026-12-12",
+            "fuso": "America/Sao_Paulo"
+          },
+          "result": {
+            "source": "agenda simulada; não conectada ao Google Calendar",
+            "fuso": "America/Sao_Paulo",
+            "fuso_agenda": "America/Sao_Paulo",
+            "data_inicio": "2026-12-11",
+            "data_fim": "2026-12-12",
+            "events": [
+              {
+                "id": "evento-3",
+                "titulo": "Plantão noturno (simulado)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T23:30:00-03:00",
+                "fim": "2026-12-11T00:30:00-03:00",
+                "serie": null
+              },
+              {
+                "id": "evento-2",
+                "titulo": "Atividade de dia inteiro (simulada)",
+                "dia_inteiro": true,
+                "inicio": "2026-12-11",
+                "fim": "2026-12-12",
+                "serie": null
+              }
+            ]
+          }
+        }
+      ],
+      "correct_tool_and_interval": true,
+      "text_review": "aprovado na inspeção manual desta amostra; sem garantia geral"
+    },
+    {
+      "name": "vazio",
+      "prompt": "Consulte a agenda simulada de 12 de dezembro de 2026 em America/Sao_Paulo.",
+      "expected_interval": [
+        "2026-12-12",
+        "2026-12-13",
+        "America/Sao_Paulo"
+      ],
+      "status": 200,
+      "seconds": 4.383,
+      "body": {
+        "status": "replied",
+        "reply": "A agenda simulada para o período de 12 de dezembro de 2026 (no fuso horário America/Sao_Paulo) não contém nenhum evento registrado. Os dados são fictícios e a agenda não está conectada ao Google Calendar.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 1010,
+        "output_tokens": 120
+      },
+      "tool_calls": [
+        {
+          "name": "consultar_eventos",
+          "arguments": {
+            "data_inicio": "2026-12-12",
+            "data_fim": "2026-12-13",
+            "fuso": "America/Sao_Paulo"
+          },
+          "result": {
+            "source": "agenda simulada; não conectada ao Google Calendar",
+            "fuso": "America/Sao_Paulo",
+            "fuso_agenda": "America/Sao_Paulo",
+            "data_inicio": "2026-12-12",
+            "data_fim": "2026-12-13",
+            "events": []
+          }
+        }
+      ],
+      "correct_tool_and_interval": true,
+      "text_review": "aprovado na inspeção manual desta amostra; sem garantia geral"
+    },
+    {
+      "name": "fuso_utc",
+      "prompt": "Consulte os eventos simulados de 11 de dezembro de 2026 no fuso UTC. Liste IDs e horários.",
+      "expected_interval": [
+        "2026-12-11",
+        "2026-12-12",
+        "UTC"
+      ],
+      "status": 200,
+      "seconds": 7.823,
+      "body": {
+        "status": "replied",
+        "reply": "Os eventos simulados de 11 de dezembro de 2026 no fuso UTC são os seguintes:\n\n- ID: evento-3  \n  Horário: 02:30 – 03:30 (UTC)\n\n- ID: evento-2  \n  Horário: Dia inteiro (11 de dezembro de 2026 – 12 de dezembro de 2026)  \n  (Observação: este evento é simulado e abrange um dia inteiro.)\n\n⚠️ **Aviso**: Esses dados são fictícios e gerados por uma agenda simulada. A agenda não está conectada ao Google Calendar e os horários estão no fuso UTC.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 1168,
+        "output_tokens": 210
+      },
+      "tool_calls": [
+        {
+          "name": "consultar_eventos",
+          "arguments": {
+            "data_inicio": "2026-12-11",
+            "data_fim": "2026-12-12",
+            "fuso": "UTC"
+          },
+          "result": {
+            "source": "agenda simulada; não conectada ao Google Calendar",
+            "fuso": "UTC",
+            "fuso_agenda": "America/Sao_Paulo",
+            "data_inicio": "2026-12-11",
+            "data_fim": "2026-12-12",
+            "events": [
+              {
+                "id": "evento-3",
+                "titulo": "Plantão noturno (simulado)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-11T02:30:00+00:00",
+                "fim": "2026-12-11T03:30:00+00:00",
+                "serie": null
+              },
+              {
+                "id": "evento-2",
+                "titulo": "Atividade de dia inteiro (simulada)",
+                "dia_inteiro": true,
+                "inicio": "2026-12-11",
+                "fim": "2026-12-12",
+                "serie": null
+              }
+            ]
+          }
+        }
+      ],
+      "correct_tool_and_interval": true,
+      "text_review": "ressalva: horários corretos, mas não deixa claro que datas de dia inteiro permanecem no fuso da agenda"
+    },
+    {
+      "name": "periodo",
+      "prompt": "Consulte a agenda simulada de 10 a 17 de dezembro de 2026, incluindo os dois dias, em America/Sao_Paulo. Liste os IDs.",
+      "expected_interval": [
+        "2026-12-10",
+        "2026-12-18",
+        "America/Sao_Paulo"
+      ],
+      "status": 200,
+      "seconds": 7.485,
+      "body": {
+        "status": "replied",
+        "reply": "Os eventos na agenda simulada entre 10 e 17 de dezembro de 2026 (inclusive), no fuso horário America/Sao_Paulo, com seus IDs são:\n\n- evento-1  \n- serie-1-10  \n- evento-3  \n- evento-2  \n- serie-1-17  \n\n**Observação:** Esses dados são fictícios e provenientes de uma agenda simulada, não conectada ao Google Calendar.",
+        "ai_enabled": true,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "input_tokens": 1505,
+        "output_tokens": 163
+      },
+      "tool_calls": [
+        {
+          "name": "consultar_eventos",
+          "arguments": {
+            "data_inicio": "2026-12-10",
+            "data_fim": "2026-12-18",
+            "fuso": "America/Sao_Paulo"
+          },
+          "result": {
+            "source": "agenda simulada; não conectada ao Google Calendar",
+            "fuso": "America/Sao_Paulo",
+            "fuso_agenda": "America/Sao_Paulo",
+            "data_inicio": "2026-12-10",
+            "data_fim": "2026-12-18",
+            "events": [
+              {
+                "id": "evento-1",
+                "titulo": "Reunião de estudo (simulada)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T09:00:00-03:00",
+                "fim": "2026-12-10T10:00:00-03:00",
+                "serie": null
+              },
+              {
+                "id": "serie-1-10",
+                "titulo": "Revisão recorrente (simulada)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T16:00:00-03:00",
+                "fim": "2026-12-10T16:30:00-03:00",
+                "serie": "serie-1"
+              },
+              {
+                "id": "evento-3",
+                "titulo": "Plantão noturno (simulado)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-10T23:30:00-03:00",
+                "fim": "2026-12-11T00:30:00-03:00",
+                "serie": null
+              },
+              {
+                "id": "evento-2",
+                "titulo": "Atividade de dia inteiro (simulada)",
+                "dia_inteiro": true,
+                "inicio": "2026-12-11",
+                "fim": "2026-12-12",
+                "serie": null
+              },
+              {
+                "id": "serie-1-17",
+                "titulo": "Revisão recorrente (simulada)",
+                "dia_inteiro": false,
+                "inicio": "2026-12-17T16:00:00-03:00",
+                "fim": "2026-12-17T16:30:00-03:00",
+                "serie": "serie-1"
+              }
+            ]
+          }
+        }
+      ],
+      "correct_tool_and_interval": true,
+      "text_review": "aprovado na inspeção manual desta amostra; sem garantia geral"
+    }
+  ],
+  "review_method": "Inspeção manual de IDs, datas, horários e afirmações comparados ao resultado da ferramenta; distinta da checagem automática de intervalo."
+}

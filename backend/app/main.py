@@ -5,6 +5,7 @@ from typing import Literal
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from app.integrations import ollama_client
 from app.config import AISettings, load_ai_settings
 from app.integrations.openai_client import AIServiceError, generate_reply
 
@@ -91,8 +92,11 @@ async def receive_message(
     """Confirma recebimento offline ou consulta a IA, quando habilitada no servidor."""
     if not settings.enabled:
         return MessageResponse()
+    if settings.tools_enabled and settings.provider != "ollama":
+        raise HTTPException(503, "Ferramentas disponíveis apenas com o provedor local Ollama.")
     try:
-        completion = await generate_reply(payload.message, settings)
+        provider = ollama_client.generate_reply if settings.provider == "ollama" else generate_reply
+        completion = await provider(payload.message, settings)
     except AIServiceError as exc:
         raise HTTPException(exc.status_code, exc.detail) from None
     return AIMessageResponse(

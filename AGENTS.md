@@ -8,6 +8,8 @@ Não usar etapas de Professor, exercícios obrigatórios, avaliações, pergunta
 
 ## Continuidade
 
+- Antes de construir ou alterar a interface, ler DESIGN.md.
+
 - Ler primeiro PROGRESS.md e apenas os documentos necessários para a tarefa.
 - Consultar PROJECT.md para requisitos e ARCHITECTURE.md para decisões.
 - Atualizar ROADMAP.md, PROGRESS.md, LEARNING.md e CHANGELOG.md conforme mudanças reais.
