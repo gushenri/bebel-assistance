@@ -222,3 +222,4 @@ As fontes distribuídas em `frontend/src/assets/fonts/` acompanham seus arquivos
 ---
 
 <p align="center"><strong>bebel.</strong> · Construída aos poucos, com cuidado em cada detalhe.</p>
+# bebel-assistance
